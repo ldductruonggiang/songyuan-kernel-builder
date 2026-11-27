@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'cloud.jiangli.otpadmin'
+    compileSdk 35
+    defaultConfig { applicationId 'cloud.jiangli.otpadmin'; minSdk 26; targetSdk 35; versionCode 1; versionName '1.0.0' }
+    signingConfigs {
+        release {
+            if (System.getenv('JL_KEYSTORE')) {
+                storeFile file(System.getenv('JL_KEYSTORE'))
+                storePassword System.getenv('JL_STORE_PASSWORD')
+                keyAlias 'jiangli'
+                keyPassword System.getenv('JL_KEY_PASSWORD') ?: System.getenv('JL_STORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes { release { if (System.getenv('JL_KEYSTORE')) signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
